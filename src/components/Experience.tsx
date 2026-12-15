@@ -1,96 +1,120 @@
-import { Briefcase, GraduationCap } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronDown, ChevronUp, MapPin } from 'lucide-react';
+import { portfolioData } from '../data';
+import { computeRevealDelay } from '../utils/portfolio';
 import { Reveal } from './Reveal';
 
 export function Experience() {
+  const [expandedCompanies, setExpandedCompanies] = useState<Record<string, boolean>>({});
+
+  const toggleCompany = (company: string) => {
+    setExpandedCompanies((prev) => ({
+      ...prev,
+      [company]: !prev[company],
+    }));
+  };
+
   return (
-    <section id="experience" className="px-4 pb-32 bg-slate-50 dark:bg-darkalt section-slant-reverse relative z-30">
-      <Reveal className="max-w-4xl mx-auto">
-        <div className="mb-16">
-          <span className="text-primary font-mono text-sm tracking-widest uppercase font-semibold mb-2 block">Journey</span>
-          <h2 className="font-display text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">
-            Experience & <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Education</span>
-          </h2>
-          <div className="w-20 h-1.5 bg-gradient-to-r from-primary to-secondary rounded-full mt-5"></div>
-        </div>
-        
-        <div className="grid md:grid-cols-2 gap-16 mt-12">
-          <div>
-            <h3 className="font-display text-2xl font-bold mb-8 text-slate-800 dark:text-white flex items-center gap-3">
-              <Briefcase className="w-6 h-6 text-primary" /> Professional Journey
-            </h3>
-            <div className="border-l-2 border-slate-300 dark:border-slate-700 ml-3 pl-8 relative space-y-10">
-              
-              <div className="relative">
-                <div className="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-slate-50 dark:border-darkalt shadow-sm bg-primary"></div>
-                <h4 className="font-bold text-lg text-slate-900 dark:text-white">Senior Operational Officer</h4>
-                <h5 className="text-sm font-medium text-primary mb-1">Craftly • Remote</h5>
-                <p className="text-xs text-slate-500 font-mono mb-2">Jun 2026 – Present</p>
-                <p className="text-sm text-slate-600 dark:text-slate-400">Contributing to AI-driven operations and software development projects.</p>
-                
-                <div className="mt-4 pl-4 border-l border-slate-300 dark:border-slate-700 space-y-4">
-                  <div>
-                    <h5 className="text-sm font-semibold text-slate-800 dark:text-slate-200">Junior Operational Officer</h5>
-                    <p className="text-xs text-slate-500 font-mono">Apr 2026 – Jun 2026</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">Focus on ML, deep learning, and software solutions.</p>
-                  </div>
-                  <div>
-                    <h5 className="text-sm font-semibold text-slate-800 dark:text-slate-200">Engineer</h5>
-                    <p className="text-xs text-slate-500 font-mono">Apr 2026 – May 2026</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="relative">
-                <div className="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-slate-50 dark:border-darkalt shadow-sm bg-secondary"></div>
-                <h4 className="font-bold text-lg text-slate-900 dark:text-white">Technology Intern</h4>
-                <h5 className="text-sm font-medium text-secondary mb-1">Ukil • Remote</h5>
-                <p className="text-xs text-slate-500 font-mono mb-2">Feb 2026 – Present</p>
-                <p className="text-sm text-slate-600 dark:text-slate-400">Focused on technical learning, collaboration, and practical skill development in Web Development.</p>
-              </div>
-
-              <div className="relative">
-                <div className="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-slate-50 dark:border-darkalt shadow-sm bg-blue-500"></div>
-                <h4 className="font-bold text-lg text-slate-900 dark:text-white">Campus Hero</h4>
-                <h5 className="text-sm font-medium text-blue-500 mb-1">Programming Hero</h5>
-                <p className="text-xs text-slate-500 font-mono mb-2">Feb 2026 – Present</p>
-                <p className="text-sm text-slate-600 dark:text-slate-400">Representing on campus by promoting tech learning, organizing events, and engaging students.</p>
-              </div>
-
-            </div>
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="py-8 sm:py-14"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="mb-6 sm:mb-8">
+            <p className="font-mono text-xs text-[#0E7490] dark:text-[#22D3EE] mb-1.5 sm:mb-2">
+              Career Timeline
+            </p>
+            <h2
+              id="experience-heading"
+              className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] dark:text-[#E6EAF2]"
+            >
+              Experience
+            </h2>
           </div>
+        </Reveal>
 
-          <div>
-            <h3 className="font-display text-2xl font-bold mb-8 text-slate-800 dark:text-white flex items-center gap-3">
-              <GraduationCap className="w-6 h-6 text-primary" /> Education & Leadership
-            </h3>
-            <div className="border-l-2 border-slate-300 dark:border-slate-700 ml-3 pl-8 relative space-y-10">
-              
-              <div className="relative">
-                <div className="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-slate-50 dark:border-darkalt shadow-sm bg-emerald-500"></div>
-                <h4 className="font-bold text-lg text-slate-900 dark:text-white">B.Sc. in Computer Science & Engineering</h4>
-                <h5 className="text-sm font-medium text-emerald-600 dark:text-emerald-400 mb-1">Varendra University, Rajshahi</h5>
-                <p className="text-xs text-slate-500 font-mono mb-2">June 2022 – Present</p>
-              </div>
+        <div className="space-y-5 sm:space-y-8">
+          {portfolioData.experience.map((group, groupIdx) => {
+            const isExpanded = Boolean(expandedCompanies[group.company]);
 
-              <div className="relative">
-                <div className="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-slate-50 dark:border-darkalt shadow-sm bg-slate-400"></div>
-                <h4 className="font-bold text-lg text-slate-900 dark:text-white">General Member</h4>
-                <h5 className="text-sm font-medium text-slate-600 dark:text-slate-400 mb-1">CSE Sports Club, VU</h5>
-                <p className="text-xs text-slate-500 font-mono mb-2">May 2025 – May 2026</p>
-              </div>
+            return (
+              <Reveal key={group.company} delayMs={computeRevealDelay(groupIdx, 60, 180)}>
+                <article className="liquid-glass liquid-glass-interactive rounded-2xl p-5 sm:p-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 sm:pb-5 mb-4 sm:mb-6 border-b border-slate-300/50 dark:border-white/10">
+                    <h3 className="font-display text-lg sm:text-2xl font-bold text-[#0F172A] dark:text-[#E6EAF2]">
+                      {group.company}
+                    </h3>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#475569] dark:text-[#94A3B8]">
+                      <MapPin className="w-3.5 h-3.5 text-[#0891B2] dark:text-[#22D3EE]" aria-hidden="true" />
+                      {group.location}
+                    </span>
+                  </div>
 
-              <div className="relative">
-                <div className="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-slate-50 dark:border-darkalt shadow-sm bg-orange-400"></div>
-                <h4 className="font-bold text-lg text-slate-900 dark:text-white">Campus Ambassador & General Member</h4>
-                <h5 className="text-sm font-medium text-orange-500 mb-1">Youth Club of Bangladesh (YCB)</h5>
-                <p className="text-xs text-slate-500 font-mono mb-2">May 2025 – Apr 2026</p>
-                <p className="text-sm text-slate-600 dark:text-slate-400">Community projects & digital literacy campaigns.</p>
-              </div>
+                  <ol className="relative pl-5 sm:pl-6 space-y-5 sm:space-y-8 before:content-[''] before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-slate-300/80 dark:before:bg-white/15">
+                    {group.roles.map((role) => (
+                      <li key={`${group.company}-${role.title}`} className="relative">
+                        <span
+                          aria-hidden="true"
+                          className={`absolute -left-5 sm:-left-6 top-1.5 w-[11px] h-[11px] rounded-full border-2 ${
+                            role.current
+                              ? 'bg-[#0891B2] border-[#0891B2] dark:bg-[#22D3EE] dark:border-[#22D3EE]'
+                              : 'bg-white/80 dark:bg-[#111833] border-slate-400 dark:border-slate-500'
+                          }`}
+                        />
 
-            </div>
-          </div>
+                        <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-1 sm:mb-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h4 className="font-display text-base sm:text-lg font-semibold text-[#0F172A] dark:text-[#E6EAF2]">
+                              {role.title}
+                            </h4>
+                            {role.current && (
+                              <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#0891B2]/12 dark:bg-[#22D3EE]/15 text-[#0E7490] dark:text-[#22D3EE] border border-[#0891B2]/25 dark:border-[#22D3EE]/30 whitespace-nowrap">
+                                Current
+                              </span>
+                            )}
+                          </div>
+                          <span className="font-mono text-[11px] sm:text-xs tabular-nums text-[#475569] dark:text-[#94A3B8]">
+                            {role.period}
+                          </span>
+                        </div>
+
+                        <ul
+                          className={`${
+                            isExpanded ? 'block' : 'hidden sm:block'
+                          } mt-2 space-y-1.5 sm:space-y-2 text-sm sm:text-[15px] text-[#1E293B] dark:text-[#CBD5E1] leading-relaxed list-disc pl-4 marker:text-[#0891B2] dark:marker:text-[#22D3EE]`}
+                        >
+                          {role.bullets.map((bullet, bIdx) => (
+                            <li key={bIdx}>{bullet}</li>
+                          ))}
+                        </ul>
+                      </li>
+                    ))}
+                  </ol>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleCompany(group.company)}
+                    aria-expanded={isExpanded}
+                    className="sm:hidden mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#0E7490] dark:text-[#22D3EE] hover:underline cursor-pointer"
+                  >
+                    {isExpanded ? (
+                      <>
+                        Hide role details <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                      </>
+                    ) : (
+                      <>
+                        Show role details <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                      </>
+                    )}
+                  </button>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

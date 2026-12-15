@@ -1,25 +1,68 @@
+import { useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+import { portfolioData } from '../data';
 import { Reveal } from './Reveal';
 
 export function About() {
-  return (
-    <section id="about" className="px-4 pb-32 bg-slate-50 dark:bg-darkalt section-slant relative z-10">
-      <Reveal className="max-w-4xl mx-auto">
-        <div className="mb-12">
-          <span className="text-primary font-mono text-sm tracking-widest uppercase font-semibold mb-2 block">Discover</span>
-          <h2 className="font-display text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">
-            About <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Me</span>
-          </h2>
-          <div className="w-20 h-1.5 bg-gradient-to-r from-primary to-secondary rounded-full mt-5"></div>
-        </div>
+  const [expandedMobile, setExpandedMobile] = useState(false);
 
-        <div className="bg-white/70 dark:bg-slate-800/40 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 shadow-sm p-8 md:p-10 rounded-2xl transition-all">
-          <p className="text-slate-700 dark:text-slate-300 leading-loose text-lg">
-            I am a passionate Computer Science student at Varendra University with a strong foundation in building scalable software. 
-            My technical expertise is anchored in backend development using <span className="text-indigo-600 dark:text-indigo-400 font-semibold">Python (Django)</span> and <span className="text-indigo-600 dark:text-indigo-400 font-semibold">PHP</span>. 
-            Beyond traditional development, I am deeply invested in the AI landscape, particularly in <span className="text-indigo-600 dark:text-indigo-400 font-semibold">Prompt Engineering</span> and building AI-driven operational tools to optimize modern workflows.
-          </p>
-        </div>
-      </Reveal>
+  return (
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="py-8 sm:py-14"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="liquid-glass rounded-3xl p-5 sm:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-4 sm:gap-6 lg:gap-12 items-start">
+              <div>
+                <p className="font-mono text-xs text-[#0E7490] dark:text-[#22D3EE] mb-1.5 sm:mb-2">
+                  Background
+                </p>
+                <h2
+                  id="about-heading"
+                  className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] dark:text-[#E6EAF2]"
+                >
+                  About
+                </h2>
+              </div>
+
+              <div>
+                <div className="space-y-3 sm:space-y-4 text-sm sm:text-base text-[#1E293B] dark:text-[#CBD5E1] leading-relaxed max-w-[68ch]">
+                  {portfolioData.about.map((paragraph, idx) => (
+                    <p
+                      key={idx}
+                      className={idx > 0 && !expandedMobile ? 'hidden sm:block' : 'block'}
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+
+                {portfolioData.about.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setExpandedMobile((prev) => !prev)}
+                    aria-expanded={expandedMobile}
+                    className="sm:hidden mt-3 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#0E7490] dark:text-[#22D3EE] hover:underline cursor-pointer"
+                  >
+                    {expandedMobile ? (
+                      <>
+                        Show less <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                      </>
+                    ) : (
+                      <>
+                        Read more <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }

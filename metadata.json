@@ -1,6 +1,8 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Remix touhid",
+  "description": "Personal portfolio website for Md. Touhidul Islam, AI Data Processing Associate and Computer Science & Engineering graduate.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
