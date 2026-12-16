@@ -8,7 +8,11 @@ import {
   type ThemeMode,
 } from '../utils/portfolio';
 
-export function Navbar() {
+interface NavbarProps {
+  onNavigateHome?: (sectionId?: string) => void;
+}
+
+export function Navbar({ onNavigateHome }: NavbarProps) {
   const [theme, setTheme] = useState<ThemeMode>(() => {
     if (typeof window === 'undefined') return 'light';
     return safeGetTheme(window.localStorage);
@@ -76,6 +80,12 @@ export function Navbar() {
         <div className="liquid-glass rounded-2xl px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-4 sm:gap-8">
           <a
             href="#top"
+            onClick={(e) => {
+              if (onNavigateHome) {
+                e.preventDefault();
+                onNavigateHome();
+              }
+            }}
             className="font-display text-base sm:text-lg font-bold tracking-tight text-[#0F172A] dark:text-[#E6EAF2] whitespace-nowrap shrink-0 hover:text-[#0891B2] dark:hover:text-[#22D3EE] transition-colors"
           >
             {portfolioData.profile.name}
@@ -88,6 +98,12 @@ export function Navbar() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
+                  onClick={(e) => {
+                    if (onNavigateHome) {
+                      e.preventDefault();
+                      onNavigateHome(item.id);
+                    }
+                  }}
                   aria-current={isActive ? 'location' : undefined}
                   className={`text-sm font-medium whitespace-nowrap shrink-0 px-3 py-1.5 rounded-xl transition-colors ${
                     isActive
@@ -118,6 +134,12 @@ export function Navbar() {
 
             <a
               href="#contact"
+              onClick={(e) => {
+                if (onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome('contact');
+                }
+              }}
               className="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap shrink-0 bg-[#0891B2] text-white hover:bg-[#0E7490] dark:bg-[#22D3EE] dark:text-[#0B1020] dark:hover:bg-[#67E8F9] shadow-sm transition-colors"
             >
               Contact
@@ -152,7 +174,13 @@ export function Navbar() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => {
+                    setMobileOpen(false);
+                    if (onNavigateHome) {
+                      e.preventDefault();
+                      onNavigateHome(item.id);
+                    }
+                  }}
                   aria-current={isActive ? 'location' : undefined}
                   className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                     isActive
@@ -166,7 +194,13 @@ export function Navbar() {
             })}
             <a
               href="#contact"
-              onClick={() => setMobileOpen(false)}
+              onClick={(e) => {
+                setMobileOpen(false);
+                if (onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome('contact');
+                }
+              }}
               className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#0891B2] dark:text-[#22D3EE] hover:bg-white/50 dark:hover:bg-white/5 transition-colors"
             >
               Contact

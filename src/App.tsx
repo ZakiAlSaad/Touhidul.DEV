@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -10,9 +10,41 @@ import { Certifications } from './components/Certifications';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { CvModal } from './components/CvModal';
+import { BackToTop } from './components/BackToTop';
+import { NotFound } from './components/NotFound';
+import { isValidPortfolioPath } from './utils/portfolio';
 
 export default function App() {
   const [cvOpen, setCvOpen] = useState(false);
+  const [pathname, setPathname] = useState(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  );
+
+  useEffect(() => {
+    const onPopState = () => {
+      setPathname(window.location.pathname);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const isNotFound = !isValidPortfolioPath(pathname);
+
+  const navigateToPortfolio = (sectionId?: string) => {
+    const targetUrl = sectionId ? `/#${sectionId}` : '/';
+    window.history.pushState({}, '', targetUrl);
+    setPathname('/');
+
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        if (sectionId) {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 40);
+    });
+  };
 
   return (
     <div className="relative min-h-screen flex flex-col bg-[#ECF3FA] text-[#0F172A] dark:bg-[#0B1020] dark:text-[#E6EAF2] transition-colors duration-200 print:bg-white">
@@ -33,25 +65,33 @@ export default function App() {
         Skip to main content
       </a>
 
-      <div className={cvOpen ? 'print:hidden' : undefined}>
-        <Navbar />
+      <div className={`flex-1 flex flex-col ${cvOpen ? 'print:hidden' : ''}`}>
+        <Navbar onNavigateHome={isNotFound ? navigateToPortfolio : undefined} />
 
-        <main id="main-content" className="flex-1">
-          <Hero onOpenCv={() => setCvOpen(true)} />
-          <About />
-          <Experience />
-          <Projects />
-          <Skills />
-          <Education />
-          <Certifications />
-          <Contact />
+        <main id="main-content" className="flex-1 flex flex-col">
+          {isNotFound ? (
+            <NotFound pathname={pathname} onNavigate={navigateToPortfolio} />
+          ) : (
+            <>
+              <Hero onOpenCv={() => setCvOpen(true)} />
+              <About />
+              <Experience />
+              <Projects />
+              <Skills />
+              <Education />
+              <Certifications />
+              <Contact />
+            </>
+          )}
         </main>
 
         <Footer />
       </div>
 
+      <BackToTop hidden={cvOpen || isNotFound} />
       <CvModal open={cvOpen} onClose={() => setCvOpen(false)} />
     </div>
   );
 }
+
 

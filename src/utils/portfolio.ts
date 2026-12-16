@@ -107,3 +107,18 @@ export function normalizePdfFilename(name: string, fallback = 'CV.pdf'): string 
   return cleaned.toLowerCase().endsWith('.pdf') ? cleaned : `${cleaned}.pdf`;
 }
 
+export function shouldShowBackToTop(scrollY: number, threshold = 360): boolean {
+  return Number.isFinite(scrollY) && scrollY > threshold;
+}
+
+export function isValidPortfolioPath(pathname: string): boolean {
+  const cleaned = pathname.trim();
+  if (!cleaned || cleaned === '/') {
+    return true;
+  }
+  const withoutTrailing = cleaned.replace(/\/+$/, '');
+  return withoutTrailing === '' || withoutTrailing === '/index.html';
+}
+
+
+

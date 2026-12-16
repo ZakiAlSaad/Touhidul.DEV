@@ -75,6 +75,8 @@ export interface PortfolioData {
   certifications: CertificationItem[];
   footer: {
     copyrightYear: string;
+    creditName: string;
+    creditUrl?: string;
   };
 }
 
@@ -317,6 +319,8 @@ export const portfolioData: PortfolioData = {
     },
   ],
   footer: {
-    copyrightYear: '2026',
+    copyrightYear: '2027',
+    creditName: 'HypnotiXstudio',
+    creditUrl: 'https://www.facebook.com/HypnotiXstudio',
   },
 };

@@ -6,9 +6,11 @@ import {
   getInitials,
   hasValidExternalLink,
   isValidPdfBytes,
+  isValidPortfolioPath,
   normalizePdfFilename,
   safeGetTheme,
   safeSetTheme,
+  shouldShowBackToTop,
   type StorageLike,
 } from './portfolio';
 
@@ -101,4 +103,22 @@ test('normalizePdfFilename ensures safe .pdf filename', () => {
   assert.equal(normalizePdfFilename('Resume/2026'), 'Resume_2026.pdf');
   assert.equal(normalizePdfFilename('   ', 'Fallback.pdf'), 'Fallback.pdf');
 });
+
+test('shouldShowBackToTop displays button only after scrolling past threshold', () => {
+  assert.equal(shouldShowBackToTop(0), false);
+  assert.equal(shouldShowBackToTop(360), false);
+  assert.equal(shouldShowBackToTop(361), true);
+  assert.equal(shouldShowBackToTop(1200), true);
+});
+
+test('isValidPortfolioPath recognizes root routes and flags unknown paths as 404', () => {
+  assert.equal(isValidPortfolioPath('/'), true);
+  assert.equal(isValidPortfolioPath(''), true);
+  assert.equal(isValidPortfolioPath('/index.html'), true);
+  assert.equal(isValidPortfolioPath('/missing-page'), false);
+  assert.equal(isValidPortfolioPath('/404'), false);
+  assert.equal(isValidPortfolioPath('/projects/demo'), false);
+});
+
+
 
