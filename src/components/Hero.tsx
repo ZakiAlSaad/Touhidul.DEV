@@ -2,14 +2,15 @@ import { useState } from 'react';
 import { ArrowDownRight, Check, Download, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { portfolioData } from '../data';
 import { downloadPdfFromUrl } from '../utils/cvDownload';
-import { getInitials } from '../utils/portfolio';
+import { getCurrentWorkSummary, getInitials } from '../utils/portfolio';
 
 interface HeroProps {
   onOpenCv: () => void;
 }
 
 export function Hero({ onOpenCv }: HeroProps) {
-  const { profile, quickFacts } = portfolioData;
+  const { profile, quickFacts, experience } = portfolioData;
+  const currentWork = getCurrentWorkSummary(experience);
   const [imgFailed, setImgFailed] = useState(false);
   const [cvState, setCvState] = useState<'idle' | 'loading' | 'done'>('idle');
 
@@ -158,13 +159,40 @@ export function Hero({ onOpenCv }: HeroProps) {
             </div>
           </div>
 
-          <dl className="relative mt-7 sm:mt-10 pt-5 sm:pt-7 border-t border-slate-300/50 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-6">
+          <dl
+            className={`relative mt-6 sm:mt-10 pt-5 sm:pt-7 border-t border-slate-300/50 dark:border-white/10 grid gap-3.5 sm:gap-6 ${
+              currentWork
+                ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.55fr_0.95fr_1.2fr_0.85fr]'
+                : 'grid-cols-1 sm:grid-cols-3'
+            }`}
+          >
+            {currentWork && (
+              <div className="space-y-0.5 sm:space-y-1 min-w-0">
+                <dt className="font-mono text-[11px] sm:text-xs text-[#475569] dark:text-[#94A3B8]">
+                  Currently
+                </dt>
+                <dd className="min-w-0">
+                  <a
+                    href="#experience"
+                    className="group inline-block text-left focus-visible:rounded-md"
+                  >
+                    <span className="block text-sm sm:text-[15px] font-semibold text-[#0F172A] dark:text-[#E6EAF2] group-hover:text-[#0891B2] dark:group-hover:text-[#22D3EE] group-hover:underline underline-offset-4 transition-colors leading-snug">
+                      {currentWork.primaryTitle}
+                    </span>
+                    <span className="block font-mono text-[11px] sm:text-xs text-[#0E7490] dark:text-[#22D3EE] mt-0.5 leading-snug">
+                      {currentWork.primaryCompany}
+                      {currentWork.secondaryLabel ? ` · ${currentWork.secondaryLabel}` : ''}
+                    </span>
+                  </a>
+                </dd>
+              </div>
+            )}
             {quickFacts.map((fact) => (
-              <div key={fact.label} className="space-y-0.5 sm:space-y-1">
+              <div key={fact.label} className="space-y-0.5 sm:space-y-1 min-w-0">
                 <dt className="font-mono text-[11px] sm:text-xs text-[#475569] dark:text-[#94A3B8]">
                   {fact.label}
                 </dt>
-                <dd className="text-sm sm:text-base font-semibold text-[#0F172A] dark:text-[#E6EAF2]">
+                <dd className="text-sm sm:text-[15px] font-semibold text-[#0F172A] dark:text-[#E6EAF2] leading-snug">
                   {fact.value}
                 </dd>
               </div>

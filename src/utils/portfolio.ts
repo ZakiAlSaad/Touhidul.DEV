@@ -120,5 +120,73 @@ export function isValidPortfolioPath(pathname: string): boolean {
   return withoutTrailing === '' || withoutTrailing === '/index.html';
 }
 
+export interface ExperienceRoleLike {
+  title: string;
+  period: string;
+  current?: boolean;
+}
+
+export interface CompanyExperienceLike {
+  company: string;
+  roles: ExperienceRoleLike[];
+}
+
+export interface CurrentWorkSummary {
+  primaryTitle: string;
+  primaryCompany: string;
+  secondaryLabel: string | null;
+  totalCurrent: number;
+}
+
+export function getCurrentWorkSummary(
+  experience: CompanyExperienceLike[]
+): CurrentWorkSummary | null {
+  const active: Array<{ title: string; company: string }> = [];
+
+  for (const group of experience) {
+    const company = group.company.trim();
+    if (!company) continue;
+    for (const role of group.roles) {
+      const title = role.title.trim();
+      if (!title) continue;
+      const isCurrent =
+        typeof role.current === 'boolean'
+          ? role.current
+          : /\bpresent\b/i.test(role.period);
+      if (isCurrent) {
+        active.push({ title, company });
+      }
+    }
+  }
+
+  if (active.length === 0) {
+    return null;
+  }
+
+  const [primary, ...rest] = active;
+  let secondaryLabel: string | null = null;
+
+  if (rest.length === 1) {
+    secondaryLabel =
+      rest[0].company !== primary.company
+        ? `Also at ${rest[0].company}`
+        : '+1 more role';
+  } else if (rest.length > 1) {
+    secondaryLabel = `+${rest.length} more roles`;
+  }
+
+  return {
+    primaryTitle: primary.title,
+    primaryCompany: primary.company,
+    secondaryLabel,
+    totalCurrent: active.length,
+  };
+}
+
+export function isNavbarScrolled(scrollY: number, threshold = 8): boolean {
+  return Number.isFinite(scrollY) && scrollY > threshold;
+}
+
+
 
 

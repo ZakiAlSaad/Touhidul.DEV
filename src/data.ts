@@ -115,6 +115,7 @@ export const portfolioData: PortfolioData = {
     'Previously, I served as an R&D Intern at Fixensy, contributing to research, machine learning, backend development, and the IDP R&D Project. I am experienced in multilingual data annotation, QA, transcription, and speech/text AI pipelines across several languages.',
     'Skilled in Python web tools (Django, Flask, FastAPI) and AI work including machine learning, deep learning, and NLP, I have built real AI projects such as sentiment analysis, disease diagnosis, and prediction systems. I am looking to grow further as an AI Engineer.',
   ],
+  // The first role marked current: true is automatically highlighted in the hero "Currently" slot.
   experience: [
     {
       company: 'Fixensy',

@@ -47,7 +47,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#ECF3FA] text-[#0F172A] dark:bg-[#0B1020] dark:text-[#E6EAF2] transition-colors duration-200 print:bg-white">
+    <div className="relative min-h-screen flex flex-col bg-[#ECF3FA] text-[#0F172A] dark:bg-[#0B1020] dark:text-[#E6EAF2] print:bg-white">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden"

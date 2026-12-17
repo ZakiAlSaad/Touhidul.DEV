@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {
   computeActiveSectionId,
   computeRevealDelay,
+  getCurrentWorkSummary,
   getInitials,
   hasValidExternalLink,
+  isNavbarScrolled,
   isValidPdfBytes,
   isValidPortfolioPath,
   normalizePdfFilename,
@@ -119,6 +121,78 @@ test('isValidPortfolioPath recognizes root routes and flags unknown paths as 404
   assert.equal(isValidPortfolioPath('/404'), false);
   assert.equal(isValidPortfolioPath('/projects/demo'), false);
 });
+
+test('getCurrentWorkSummary picks the first current role and summarizes extra current roles', () => {
+  const twoCurrent = getCurrentWorkSummary([
+    {
+      company: 'Fixensy',
+      roles: [
+        { title: 'AI Data Processing Associate', period: 'Nov 2026 – Present', current: true },
+        { title: 'R&D Intern', period: 'Sept 2026 – Oct 2026' },
+      ],
+    },
+    {
+      company: 'Craftly',
+      roles: [{ title: 'Senior Operational Officer', period: 'Jun 2026 – Present', current: true }],
+    },
+  ]);
+  assert.deepEqual(twoCurrent, {
+    primaryTitle: 'AI Data Processing Associate',
+    primaryCompany: 'Fixensy',
+    secondaryLabel: 'Also at Craftly',
+    totalCurrent: 2,
+  });
+
+  const promoted = getCurrentWorkSummary([
+    {
+      company: 'Fixensy',
+      roles: [{ title: 'AI Data Processing Associate', period: 'Nov 2026 – Present', current: false }],
+    },
+    {
+      company: 'Craftly',
+      roles: [{ title: 'Senior Operational Officer', period: 'Jun 2026 – Present' }],
+    },
+  ]);
+  assert.deepEqual(promoted, {
+    primaryTitle: 'Senior Operational Officer',
+    primaryCompany: 'Craftly',
+    secondaryLabel: null,
+    totalCurrent: 1,
+  });
+
+  const sameCompany = getCurrentWorkSummary([
+    {
+      company: 'Fixensy',
+      roles: [
+        { title: 'Lead', period: 'Jan 2027 – Present', current: true },
+        { title: 'Associate', period: 'Nov 2026 – Present', current: true },
+      ],
+    },
+  ]);
+  assert.equal(sameCompany?.secondaryLabel, '+1 more role');
+
+  const threeCurrent = getCurrentWorkSummary([
+    { company: 'A', roles: [{ title: 'R1', period: '2027 – Present', current: true }] },
+    { company: 'B', roles: [{ title: 'R2', period: '2027 – Present', current: true }] },
+    { company: 'C', roles: [{ title: 'R3', period: '2027 – Present', current: true }] },
+  ]);
+  assert.equal(threeCurrent?.secondaryLabel, '+2 more roles');
+
+  assert.equal(
+    getCurrentWorkSummary([
+      { company: 'Ukil', roles: [{ title: 'Intern', period: 'Feb 2026 – Jul 2026' }] },
+    ]),
+    null
+  );
+});
+
+test('isNavbarScrolled flips strictly past threshold', () => {
+  assert.equal(isNavbarScrolled(0), false);
+  assert.equal(isNavbarScrolled(8), false);
+  assert.equal(isNavbarScrolled(9), true);
+  assert.equal(isNavbarScrolled(400), true);
+});
+
 
 
 
